@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/device.dart';
 import '../../../core/formatting/formatters.dart';
+import '../../../core/formatting/formatters_provider.dart';
 import '../../../core/formatting/l10n.dart';
 import '../../../core/media/photo_source.dart';
 import '../../../core/providers.dart';
@@ -15,7 +17,10 @@ import '../../../core/theme/typography.dart';
 import '../../../core/widgets/action_slab.dart';
 import '../../../core/widgets/brand.dart';
 import '../../../core/widgets/section_label.dart';
+import '../../../data/media/photo_storage.dart';
+import '../../../domain/models/catch.dart';
 import '../../../domain/models/trip.dart';
+import '../../common/species_label.dart';
 import '../../common/trip_row.dart';
 import '../../trip/application/trip_controller.dart';
 
@@ -67,6 +72,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final active = ref.watch(activeTripProvider).value;
     final recent = ref.watch(recentTripsProvider).value ?? const [];
     final past = recent.where((o) => !o.trip.isActive).toList();
+    // The newest catch with a photo: the home leads with a picture.
+    final last = (ref.watch(allCatchesProvider).value ?? const [])
+        .lastWhereOrNull((c) => c.coverPhoto != null);
+    final f = context.formatters(ref);
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       body: SafeArea(
@@ -80,17 +91,47 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   PiscatioSizes.gutter,
                   8,
                 ),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: BrandLockup(
-                    color: Theme.of(context).colorScheme.onSurface,
-                    floatBottom: Theme.of(context).colorScheme.surface,
-                  ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            f.weekdayDate(ref.read(clockProvider).now()),
+                            style: text.bodyMedium!.copyWith(
+                              color: context.palette.muted,
+                            ),
+                          ),
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              l10n.homeGreeting,
+                              style: text.headlineLarge,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Only the float: the full wordmark is for the cover card
+                    // and the first launch.
+                    Semantics(
+                      label: l10n.appTitle,
+                      child: FloatMark(
+                        height: 40,
+                        ink: scheme.onSurface,
+                        bottom: scheme.surface,
+                        line: false,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
             if (active != null)
               SliverToBoxAdapter(child: _ActiveTripBanner(trip: active)),
+            if (last != null) SliverToBoxAdapter(child: _LastCatch(item: last)),
             if (past.isEmpty && active == null)
               const SliverToBoxAdapter(child: _FirstTrip())
             else if (past.isNotEmpty) ...[
@@ -188,6 +229,124 @@ class _ActiveTripBanner extends ConsumerWidget {
                 Text(
                   l10n.catchCount(catches.length),
                   style: text.titleMedium!.copyWith(color: fg),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The most recent catch, photo first: what the person caught last.
+class _LastCatch extends ConsumerWidget {
+  const _LastCatch({required this.item});
+
+  final Catch item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final f = context.formatters(ref);
+    final text = Theme.of(context).textTheme;
+    final root = ref.watch(photoRootProvider).value;
+    final photo = item.coverPhoto;
+    final record = ref.watch(catchRecordProvider(item.id)).isRecord;
+    final species =
+        ref.watch(speciesNameProvider(item.speciesId)) ?? l10n.speciesUnknown;
+    final measure = item.lengthMillimeters != null
+        ? f.length(item.lengthMillimeters!)
+        : item.weightGrams != null
+        ? f.weight(item.weightGrams!)
+        : null;
+    const fg = PiscatioColors.offWhite;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        PiscatioSizes.gutter,
+        12,
+        PiscatioSizes.gutter,
+        8,
+      ),
+      child: Material(
+        color: PiscatioColors.navy,
+        borderRadius: BorderRadius.circular(PiscatioRadii.slab),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.push(AppRoutes.catchDetail(item.id)),
+          child: SizedBox(
+            height: 260,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (photo != null && root != null) ...[
+                  Image.file(
+                    resolvePhoto(root, photo.relativePath),
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => const SizedBox(),
+                  ),
+                  // Keeps the text readable over any photo.
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0.35, 1],
+                        colors: [Color(0x000E2340), Color(0xDD0E2340)],
+                      ),
+                    ),
+                  ),
+                ],
+                if (record)
+                  Positioned(
+                    top: 12,
+                    left: 12,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: context.palette.record,
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        child: Text(
+                          l10n.cardRecord,
+                          style: text.labelMedium!.copyWith(
+                            color: context.palette.onRecord,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                Positioned(
+                  left: 18,
+                  right: 18,
+                  bottom: 16,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.homeLastCatch,
+                        style: text.labelMedium!.copyWith(
+                          color: PiscatioColors.slateOnDark,
+                        ),
+                      ),
+                      Text(
+                        species,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.titleLarge!.copyWith(color: fg),
+                      ),
+                      if (measure != null)
+                        Text(
+                          measure,
+                          style: text.displayMedium!.copyWith(color: fg),
+                        ),
+                    ],
+                  ),
                 ),
               ],
             ),

@@ -9,7 +9,7 @@ import '../../../core/providers.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/section_label.dart';
-import '../../common/trip_row.dart';
+import '../../common/trip_tile.dart';
 
 /// Every trip, newest first, grouped by month.
 class HistoryScreen extends ConsumerWidget {
@@ -80,17 +80,28 @@ class HistoryScreen extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: SectionLabel(f.monthYear(entry.key.toUtc())),
               ),
-              SliverList.builder(
-                itemCount: entry.value.length,
-                itemBuilder: (context, i) {
-                  final o = entry.value[i];
-                  return TripRow(
-                    overview: o,
-                    onTap: () => o.trip.isActive
-                        ? context.push(AppRoutes.activeTrip)
-                        : context.push(AppRoutes.trip(o.trip.id)),
-                  );
-                },
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: PiscatioSizes.gutter,
+                ),
+                sliver: SliverGrid.builder(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    childAspectRatio: 0.95,
+                  ),
+                  itemCount: entry.value.length,
+                  itemBuilder: (context, i) {
+                    final o = entry.value[i];
+                    return TripTile(
+                      overview: o,
+                      onTap: () => o.trip.isActive
+                          ? context.push(AppRoutes.activeTrip)
+                          : context.push(AppRoutes.trip(o.trip.id)),
+                    );
+                  },
+                ),
               ),
             ],
             const SliverToBoxAdapter(child: SizedBox(height: 32)),

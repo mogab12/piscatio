@@ -513,7 +513,7 @@ class FeedList extends ConsumerWidget {
       ),
       AsyncData(:final value) => Column(
         children: [
-          for (final post in value.posts) PostCard(post: post, source: source),
+          _Wall(posts: value.posts, source: source),
           if (value.hasMore)
             Padding(
               padding: const EdgeInsets.all(16),
@@ -544,6 +544,137 @@ class FeedList extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.only(top: 8, bottom: 24),
         children: [?header, body],
+      ),
+    );
+  }
+}
+
+/// Posts as a wall of two columns, each card at its own shape; tapping one
+/// opens it whole, with likes and its menu.
+class _Wall extends StatelessWidget {
+  const _Wall({required this.posts, required this.source});
+
+  final List<FeedPost> posts;
+  final String source;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget column(int parity) => Expanded(
+      child: Column(
+        children: [
+          for (final (i, post) in posts.indexed)
+            if (i % 2 == parity) _PostTile(post: post, source: source),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: PiscatioSizes.gutter),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [column(0), const SizedBox(width: 10), column(1)],
+      ),
+    );
+  }
+}
+
+class _PostTile extends ConsumerWidget {
+  const _PostTile({required this.post, required this.source});
+
+  final FeedPost post;
+  final String source;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final f = context.formatters(ref);
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(PiscatioRadii.thumb),
+        onTap: () => showModalBottomSheet<void>(
+          context: context,
+          useRootNavigator: true,
+          isScrollControlled: true,
+          builder: (context) => Consumer(
+            builder: (context, ref, _) {
+              // The post as the feed has it now (likes change it); once it
+              // leaves the feed (deleted, author blocked) the sheet closes.
+              final posts = ref.watch(feedProvider(source)).value?.posts;
+              final current = posts == null
+                  ? post
+                  : posts.where((p) => p.id == post.id).firstOrNull;
+              if (current == null) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (context.mounted) Navigator.of(context).maybePop();
+                });
+                return const SizedBox.shrink();
+              }
+              return SafeArea(
+                child: SingleChildScrollView(
+                  child: PostCard(post: current, source: source),
+                ),
+              );
+            },
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(PiscatioRadii.thumb),
+              child: AspectRatio(
+                aspectRatio: post.aspectRatio,
+                child: Semantics(
+                  image: true,
+                  label: l10n.communityPostLabel(post.author.handle),
+                  child: Image(
+                    image: ref.watch(socialImageProvider)(post.imageUrl),
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, _, _) => ColoredBox(
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                ProfileAvatar(
+                  name: post.author.displayName,
+                  url: post.author.avatarUrl,
+                  size: 22,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    '@${post.author.handle}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.labelMedium,
+                  ),
+                ),
+                Icon(
+                  post.liked
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  size: 16,
+                  color: context.palette.muted,
+                ),
+                const SizedBox(width: 3),
+                Semantics(
+                  label: l10n.communityLikes(post.likeCount),
+                  excludeSemantics: true,
+                  child: Text(
+                    f.number(post.likeCount.toDouble()),
+                    style: text.labelMedium,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

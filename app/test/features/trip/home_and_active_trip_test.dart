@@ -1,13 +1,19 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 import 'package:piscatio/core/background.dart';
 import 'package:piscatio/core/providers.dart';
 import 'package:piscatio/data/db/tables.dart';
+import 'package:piscatio/data/repositories/catch_repository.dart';
+import 'package:piscatio/domain/models/catch.dart';
 import 'package:piscatio/domain/models/enums.dart';
 import 'package:piscatio/domain/models/geo_point.dart';
 import 'package:piscatio/features/active_trip/presentation/active_trip_screen.dart';
 import 'package:piscatio/features/active_trip/presentation/time_ruler.dart';
 import 'package:piscatio/features/cards/presentation/card_editor_screen.dart';
+import 'package:piscatio/features/history/presentation/catch_detail_screen.dart';
 import 'package:piscatio/features/history/presentation/trip_detail_screen.dart';
 import 'package:piscatio/features/shell/presentation/app_shell.dart';
 import 'package:piscatio/features/summary/presentation/trip_summary_screen.dart';
@@ -33,6 +39,67 @@ void main() {
     await app.pumpApp(tester);
     expect(find.text('Sua primeira pescaria começa aqui.'), findsOneWidget);
     expect(find.text('Iniciar pescaria'), findsOneWidget);
+    await app.dispose(tester);
+  });
+
+  testWidgets('home leads with the newest catch that has a photo', (
+    tester,
+  ) async {
+    final app = await _onboarded(tester);
+    final catchId = await app.run(tester, () async {
+      final start = app.clock.now().subtract(const Duration(hours: 4));
+      final trip = await app
+          .read(tripRepositoryProvider)
+          .createPastTrip(
+            startedAt: start,
+            endedAt: start.add(const Duration(hours: 3)),
+            timezone: 'UTC',
+            privacy: PrivacyLevel.private,
+          );
+      final repo = app.read(catchRepositoryProvider);
+      final c = await repo.addCatch(
+        tripId: trip.id,
+        speciesId: 'salminus-brasiliensis',
+        caughtAt: start.add(const Duration(hours: 1)),
+      );
+      await repo.updateDetails(
+        c.id,
+        const CatchDetails(
+          speciesId: 'salminus-brasiliensis',
+          lengthMillimeters: 720,
+        ),
+      );
+      File('test/fixtures/card_photo.jpg').copySync(
+        (File(
+          p.join(app.photoRoot.path, 'photos', 'p1.jpg'),
+        )..createSync(recursive: true)).path,
+      );
+      await repo.addPhoto(
+        c.id,
+        const StoredPhoto(
+          relativePath: 'photos/p1.jpg',
+          width: 1200,
+          height: 1600,
+        ),
+      );
+      // A newer catch without a photo does not take its place.
+      await repo.addCatch(
+        tripId: trip.id,
+        speciesId: 'hoplias-malabaricus',
+        caughtAt: start.add(const Duration(hours: 2)),
+      );
+      return c.id;
+    });
+    await app.pumpApp(tester);
+    expect(find.text('Última captura'), findsOneWidget);
+    expect(find.text('Dourado'), findsOneWidget);
+    expect(find.text('72\u00a0cm'), findsOneWidget);
+    await tester.tap(find.text('Última captura'));
+    await app.settle(tester);
+    expect(
+      tester.widget<CatchDetailScreen>(find.byType(CatchDetailScreen)).catchId,
+      catchId,
+    );
     await app.dispose(tester);
   });
 

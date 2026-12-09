@@ -2412,5 +2412,13 @@
   "yearCreateCard": "Create year card",
   "@yearCreateCard": {
     "description": "Opens the card editor for the year"
+  },
+  "homeGreeting": "Good fishing",
+  "@homeGreeting": {
+    "description": "Home title"
+  },
+  "homeLastCatch": "Last catch",
+  "@homeLastCatch": {
+    "description": "Home: label over the photo of the most recent catch"
   }
 }

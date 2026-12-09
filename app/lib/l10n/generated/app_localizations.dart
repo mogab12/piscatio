@@ -3183,6 +3183,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create year card'**
   String get yearCreateCard;
+
+  /// Home title
+  ///
+  /// In en, this message translates to:
+  /// **'Good fishing'**
+  String get homeGreeting;
+
+  /// Home: label over the photo of the most recent catch
+  ///
+  /// In en, this message translates to:
+  /// **'Last catch'**
+  String get homeLastCatch;
 }
 
 class _AppLocalizationsDelegate

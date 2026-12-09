@@ -1832,4 +1832,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yearCreateCard => 'Create year card';
+
+  @override
+  String get homeGreeting => 'Good fishing';
+
+  @override
+  String get homeLastCatch => 'Last catch';
 }

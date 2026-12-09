@@ -119,20 +119,25 @@ void main() {
         FakeServer.post('p2', handle: 'cid', caption: 'Traíra no fim da tarde'),
       ]);
     await openCommunity(app, tester);
+    // A wall of cards: two authors, likes under each.
+    expect(find.bySemanticsLabel(RegExp('Card de @bia')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Card de @cid')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('2 curtidas')), findsOneWidget);
+
+    // Tapping a card opens it whole, with its caption, like and menu.
+    Future<void> open(String handle) async {
+      await tester.tap(find.bySemanticsLabel(RegExp('Card de @$handle')));
+      await app.settle(tester);
+    }
+
+    await open('bia');
     expect(find.text('Tucunaré de 3 kg'), findsOneWidget);
-    expect(find.text('Traíra no fim da tarde'), findsOneWidget);
-    expect(find.bySemanticsLabel('Card de @bia'), findsOneWidget);
-
-    await tester.ensureVisible(find.byTooltip('Curtir').first);
+    await tester.tap(find.byTooltip('Curtir'));
     await app.settle(tester);
-    await tester.tap(find.byTooltip('Curtir').first);
-    await app.settle(tester);
-    expect(find.text('3'), findsOneWidget);
     expect(find.byTooltip('Descurtir'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('3 curtidas')), findsWidgets);
 
-    await tester.ensureVisible(find.byTooltip('Mais opções').first);
-    await app.settle(tester);
-    await tester.tap(find.byTooltip('Mais opções').first);
+    await tester.tap(find.byTooltip('Mais opções'));
     await app.settle(tester);
     await tester.tap(find.text('Denunciar'));
     await app.settle(tester);
@@ -145,9 +150,7 @@ void main() {
     });
     expect(find.text('Denúncia enviada. Obrigado.'), findsOneWidget);
 
-    await tester.ensureVisible(find.byTooltip('Mais opções').first);
-    await app.settle(tester);
-    await tester.tap(find.byTooltip('Mais opções').first);
+    await tester.tap(find.byTooltip('Mais opções'));
     await app.settle(tester);
     await tester.tap(find.text('Bloquear @bia'));
     await app.settle(tester);
@@ -155,8 +158,8 @@ void main() {
     await tester.tap(find.text('Bloquear'));
     await app.settle(tester);
     expect(server.blocks, {'bia'});
-    expect(find.text('Tucunaré de 3 kg'), findsNothing);
-    expect(find.text('Traíra no fim da tarde'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Card de @bia')), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('Card de @cid')), findsOneWidget);
     await app.dispose(tester);
   });
 
@@ -186,7 +189,7 @@ void main() {
     await app.pumpApp(tester);
     unawaited(app.read(routerProvider).push(AppRoutes.person('bia')));
     await app.settle(tester);
-    expect(find.text('Tucunaré de 3 kg'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Card de @bia')), findsOneWidget);
     await tester.tap(find.text('Seguir'));
     await app.settle(tester);
     expect(server.follows['bia'], 'accepted');

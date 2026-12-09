@@ -513,5 +513,7 @@
   "yearBestMonth": "Melhor mês: {month}",
   "yearTopBait": "Melhor isca: {bait}",
   "yearByMonthTitle": "Capturas por mês",
-  "yearCreateCard": "Criar card do ano"
+  "yearCreateCard": "Criar card do ano",
+  "homeGreeting": "Boa pescaria",
+  "homeLastCatch": "Última captura"
 }

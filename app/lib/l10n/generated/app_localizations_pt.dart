@@ -1835,4 +1835,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get yearCreateCard => 'Criar card do ano';
+
+  @override
+  String get homeGreeting => 'Boa pescaria';
+
+  @override
+  String get homeLastCatch => 'Última captura';
 }
