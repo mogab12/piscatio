@@ -100,8 +100,7 @@ class LiveWeatherRow extends ConsumerWidget {
                     Text(
                       value,
                       style: text.titleMedium!.copyWith(
-                        fontFamily: PiscatioFonts.expanded,
-                        fontStyle: FontStyle.italic,
+                        fontFamily: PiscatioFonts.display,
                         fontWeight: FontWeight.w800,
                       ),
                     ),

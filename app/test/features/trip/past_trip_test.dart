@@ -49,6 +49,8 @@ void main() {
     ];
     await _openForm(app, tester);
 
+    await tester.ensureVisible(find.text('Buscar local por nome'));
+    await app.settle(tester);
     await tester.tap(find.text('Buscar local por nome'));
     await app.settle(tester);
     await tester.enterText(find.byType(TextField).last, 'Furnas');

@@ -185,10 +185,9 @@ class _Figure extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-            fontFamily: PiscatioFonts.expanded,
-            fontStyle: FontStyle.italic,
+            fontFamily: PiscatioFonts.display,
             fontWeight: FontWeight.w900,
-            fontSize: 40,
+            fontSize: 48,
             height: 1,
           ),
         ),

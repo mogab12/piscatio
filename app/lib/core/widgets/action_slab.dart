@@ -53,9 +53,9 @@ class ActionSlab extends StatelessWidget {
                       label,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: PiscatioFonts.expanded,
+                        fontFamily: PiscatioFonts.display,
                         fontWeight: FontWeight.w800,
-                        fontSize: 19,
+                        fontSize: 25,
                         height: 1.1,
                         color: enabled ? fg : scheme.onSurfaceVariant,
                       ),

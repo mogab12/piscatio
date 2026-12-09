@@ -194,7 +194,7 @@ class _SignInState extends ConsumerState<_SignIn> {
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => canAct ? _verify() : null,
                   style: text.headlineMedium!.copyWith(
-                    fontFamily: PiscatioFonts.expanded,
+                    fontFamily: PiscatioFonts.display,
                     letterSpacing: 6,
                   ),
                   decoration: InputDecoration(labelText: l10n.accountCode),

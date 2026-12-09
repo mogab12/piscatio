@@ -24,8 +24,8 @@ class WeatherPanel extends ConsumerWidget {
     if (weather == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    final muted = onDark ? PiscatioColors.reedOnDark : context.palette.muted;
-    final ink = onDark ? PiscatioColors.foam : null;
+    final muted = onDark ? PiscatioColors.slateOnDark : context.palette.muted;
+    final ink = onDark ? PiscatioColors.offWhite : null;
 
     if (!weather.hasData) {
       final pending = weather.status == WeatherStatus.pending;
@@ -99,8 +99,7 @@ class WeatherPanel extends ConsumerWidget {
                         Text(
                           value,
                           style: text.titleMedium!.copyWith(
-                            fontFamily: PiscatioFonts.expanded,
-                            fontStyle: FontStyle.italic,
+                            fontFamily: PiscatioFonts.display,
                             fontWeight: FontWeight.w800,
                             color: ink,
                           ),

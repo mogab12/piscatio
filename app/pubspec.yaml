@@ -88,6 +88,15 @@ flutter:
           weight: 700
         - asset: assets/fonts/ArchivoCondensed-ExtraBold.ttf
           weight: 800
+    # Big numbers and headlines in the app UI.
+    - family: BigShoulders
+      fonts:
+        - asset: assets/fonts/BigShoulders-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/BigShoulders-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/BigShoulders-Black.ttf
+          weight: 900
     # The wordmark only (the name next to the float).
     - family: Shrikhand
       fonts:

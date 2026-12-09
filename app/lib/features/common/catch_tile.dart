@@ -30,8 +30,7 @@ class CatchTile extends ConsumerWidget {
     // squeezing it.
     final stacked = MediaQuery.textScalerOf(context).scale(10) > 13;
     final measureStyle = text.titleMedium!.copyWith(
-      fontFamily: PiscatioFonts.expanded,
-      fontStyle: FontStyle.italic,
+      fontFamily: PiscatioFonts.display,
       fontWeight: FontWeight.w800,
     );
     return InkWell(

@@ -143,7 +143,7 @@ class _ActiveTripBanner extends ConsumerWidget {
     final now =
         ref.watch(nowTickerProvider).value ?? ref.read(clockProvider).now();
     final catches = ref.watch(tripCatchesProvider(trip.id)).value ?? const [];
-    const fg = PiscatioColors.foam;
+    const fg = PiscatioColors.offWhite;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         PiscatioSizes.gutter,
@@ -154,8 +154,8 @@ class _ActiveTripBanner extends ConsumerWidget {
       child: Material(
         // On the dark theme the page itself is deep water: lift the block.
         color: Theme.of(context).brightness == Brightness.dark
-            ? PiscatioColors.deepWater3
-            : PiscatioColors.deepWater,
+            ? PiscatioColors.navy3
+            : PiscatioColors.navy,
         borderRadius: BorderRadius.circular(PiscatioRadii.slab),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -168,7 +168,7 @@ class _ActiveTripBanner extends ConsumerWidget {
                 Text(
                   l10n.activeTripLabel,
                   style: text.titleSmall!.copyWith(
-                    color: PiscatioColors.reedOnDark,
+                    color: PiscatioColors.slateOnDark,
                   ),
                 ),
                 const SizedBox(height: 6),

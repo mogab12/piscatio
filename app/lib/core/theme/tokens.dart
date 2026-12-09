@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
 
-/// Palette "Red head": the colors of a red-head lure, a float and deep water.
+/// Palette "Torneio": professional fishing gear. Navy and off-white as the
+/// base, aqua for actions, light green for live status, gold for records.
 /// See docs/DESIGN.md.
 abstract final class PiscatioColors {
-  static const redHead = Color(0xFFE4262C);
-  static const redHeadDark = Color(0xFFF23A30);
-  static const redHeadOnDark = Color(0xFFFF6A5E);
-  static const deepWater = Color(0xFF0B2A33);
-  static const deepWater2 = Color(0xFF12363F);
-  static const deepWater3 = Color(0xFF184450);
+  static const navy = Color(0xFF0E2340);
+  static const navy2 = Color(0xFF16304F);
+  static const navy3 = Color(0xFF1F3B5E);
+  static const aqua = Color(0xFF1FA3A0);
+
+  /// Aqua dark enough for text on off-white.
+  static const aquaInk = Color(0xFF0D706E);
+  static const lime = Color(0xFFA9DC74);
+  static const gold = Color(0xFFD9A62E);
+  static const offWhite = Color(0xFFF6F4EE);
+  static const sand = Color(0xFFE9E6DC);
+  static const sandStrong = Color(0xFFDAD6CA);
+  static const slate = Color(0xFF5B6B82);
+  static const slateOnDark = Color(0xFFA9B8CC);
+
+  /// The red of the fishing float, only in the brand mark.
+  static const float = Color(0xFFE4262C);
   static const paper = Color(0xFFFFFFFF);
-  static const mist = Color(0xFFEDF2F1);
-  static const mistStrong = Color(0xFFDCE6E4);
-  static const foam = Color(0xFFF1F6F5);
-  static const dorado = Color(0xFFF4B400);
-  static const reed = Color(0xFF4A6670);
-  static const reedOnDark = Color(0xFF9DB7BD);
   static const errorLight = Color(0xFF9E1B1B);
   static const errorDark = Color(0xFFFFB4A8);
 }
@@ -45,6 +51,9 @@ abstract final class PiscatioFonts {
   static const expanded = 'ArchivoExpanded';
   static const condensed = 'ArchivoCondensed';
 
+  /// Big numbers and headlines: tall and narrow, like a tournament board.
+  static const display = 'BigShoulders';
+
   /// Typewriter face, only for the specimen-tag card (it is the metaphor).
   static const typed = 'CourierPrime';
 
@@ -68,7 +77,7 @@ class PiscatioPalette extends ThemeExtension<PiscatioPalette> {
   /// Secondary text.
   final Color muted;
 
-  /// Red used as text/icon color (brighter on dark for contrast).
+  /// Accent used as text/icon color (darker on light for contrast).
   final Color accentText;
 
   /// Personal records and achievements.
@@ -80,21 +89,21 @@ class PiscatioPalette extends ThemeExtension<PiscatioPalette> {
   final Color ruleStrong;
 
   static const light = PiscatioPalette(
-    muted: PiscatioColors.reed,
-    accentText: PiscatioColors.redHead,
-    record: PiscatioColors.dorado,
-    onRecord: PiscatioColors.deepWater,
-    rule: PiscatioColors.mistStrong,
-    ruleStrong: PiscatioColors.reed,
+    muted: PiscatioColors.slate,
+    accentText: PiscatioColors.aquaInk,
+    record: PiscatioColors.gold,
+    onRecord: PiscatioColors.navy,
+    rule: PiscatioColors.sandStrong,
+    ruleStrong: PiscatioColors.slate,
   );
 
   static const dark = PiscatioPalette(
-    muted: PiscatioColors.reedOnDark,
-    accentText: PiscatioColors.redHeadOnDark,
-    record: PiscatioColors.dorado,
-    onRecord: PiscatioColors.deepWater,
-    rule: PiscatioColors.deepWater3,
-    ruleStrong: PiscatioColors.reedOnDark,
+    muted: PiscatioColors.slateOnDark,
+    accentText: PiscatioColors.aqua,
+    record: PiscatioColors.gold,
+    onRecord: PiscatioColors.navy,
+    rule: PiscatioColors.navy3,
+    ruleStrong: PiscatioColors.slateOnDark,
   );
 
   @override

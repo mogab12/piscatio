@@ -18,7 +18,7 @@ class PiscatioApp extends ConsumerWidget {
     final languageCode = settings.value?.languageCode;
     if (!settings.hasValue) {
       // First frame while the database opens: plain surface, no text.
-      return const ColoredBox(color: Color(0xFF0B2A33));
+      return const ColoredBox(color: Color(0xFF0E2340));
     }
     // Keeps the job queue running (weather, place names) while the app is
     // alive.

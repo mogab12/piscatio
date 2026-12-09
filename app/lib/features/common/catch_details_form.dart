@@ -362,8 +362,7 @@ class _NumberFieldState extends State<_NumberField> {
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       textInputAction: TextInputAction.next,
       style: Theme.of(context).textTheme.titleLarge!.copyWith(
-        fontFamily: PiscatioFonts.expanded,
-        fontStyle: FontStyle.italic,
+        fontFamily: PiscatioFonts.display,
         fontWeight: FontWeight.w800,
       ),
       onChanged: (value) {

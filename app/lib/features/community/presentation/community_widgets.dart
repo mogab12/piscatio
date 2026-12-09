@@ -76,7 +76,7 @@ class ProfileAvatar extends ConsumerWidget {
         child: Text(
           initial,
           style: TextStyle(
-            fontFamily: PiscatioFonts.expanded,
+            fontFamily: PiscatioFonts.display,
             fontWeight: FontWeight.w800,
             fontSize: size * 0.4,
             color: scheme.onSurface,

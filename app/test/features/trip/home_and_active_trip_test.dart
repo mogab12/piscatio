@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:piscatio/core/background.dart';
 import 'package:piscatio/core/providers.dart';
@@ -137,10 +138,20 @@ void main() {
     // Weather is queued and the summary says when it will arrive.
     final jobs = await app.run(tester, app.read(jobQueueProvider).all);
     expect(jobs.map((j) => j.kind), contains(JobKind.weather));
-    expect(
-      find.text('O clima desta pescaria fica pronto 2 a 3 dias depois.'),
-      findsOneWidget,
+    final weatherNote = find.text(
+      'O clima desta pescaria fica pronto 2 a 3 dias depois.',
     );
+    await tester.scrollUntilVisible(
+      weatherNote,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(TripSummaryScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(weatherNote, findsOneWidget);
 
     // The summary leads to a card, and back.
     await tester.tap(find.text('Criar card'));

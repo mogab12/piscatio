@@ -178,19 +178,22 @@ Regras:
 
 ## Design
 
-Direção "Red Head" — cores e linguagem do universo da pesca (isca cabeça-vermelha,
-boia, régua de medição, rio). Tokens em `core/theme/`:
+Direção "Torneio" — pesca profissional: azul-marinho e off-white de base, verde-água
+para ações, verde-claro para "ao vivo", dourado para recordes. A boia vermelha fica só
+na marca. Tokens em `core/theme/`:
 
 | Token | Hex | Uso |
 |---|---|---|
-| `redHead` | `#E4262C` | ação principal (Iniciar pescaria, + Captura) |
-| `deepWater` | `#0B2A33` | texto no claro, fundo no escuro |
-| `paper` | `#FFFFFF` | fundo claro |
-| `mist` | `#EDF2F1` | superfície secundária clara |
-| `dorado` | `#F4B400` | recordes |
+| `navy` | `#0E2340` | texto no claro, fundo no escuro |
+| `offWhite` | `#F6F4EE` | fundo claro |
+| `aqua` | `#1FA3A0` | ação principal (texto azul-marinho em cima, 5,1:1) |
+| `lime` | `#A9DC74` | ao vivo, contadores |
+| `gold` | `#D9A62E` | recordes |
+| `float` | `#E4262C` | só a boia da marca |
 
-- Tipografia: **Archivo** (UI), **Archivo Expanded** itálico pesado para números
-  grandes (cronômetro, medidas, cards), **Archivo Condensed** para dados densos.
+- Tipografia: **Archivo** (UI), **Big Shoulders** para números grandes e títulos do
+  app, **Archivo Expanded** itálico pesado para números nos cards, **Archivo
+  Condensed** para dados densos.
   Fontes empacotadas em `assets/fonts` (gerar com `tool/build_fonts.py`), nunca
   baixadas em runtime.
 - Uso sob sol e mão molhada: alvos de toque ≥ 56 dp (ações principais ≥ 72 dp),

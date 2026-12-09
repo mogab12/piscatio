@@ -1,5 +1,6 @@
 """Generates the static Archivo instances bundled in assets/fonts, and
-fetches Shrikhand (the wordmark, already static).
+fetches Shrikhand (the wordmark, already static) and static instances of
+Big Shoulders Display (big numbers and headlines).
 
 The app ships static instances (not the variable masters) so rendering is
 identical on every platform and in golden tests. Run from app/:
@@ -42,6 +43,11 @@ INSTANCES = [
 
 SHRIKHAND = "https://raw.githubusercontent.com/google/fonts/main/ofl/shrikhand/"
 
+# Big numbers and headlines in the app UI (tall, narrow, scoreboard-like).
+BIG_SHOULDERS = ("https://raw.githubusercontent.com/google/fonts/main/ofl/"
+                 "bigshouldersdisplay/")
+BIG_SHOULDERS_WEIGHTS = [700, 800, 900]
+
 WEIGHT_NAMES = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold",
                 800: "ExtraBold", 900: "Black"}
 
@@ -67,6 +73,18 @@ def main() -> None:
                                out / "Shrikhand-Regular.ttf")
     urllib.request.urlretrieve(SHRIKHAND + "OFL.txt", out / "OFL-Shrikhand.txt")
     print("Shrikhand-Regular.ttf")
+    with tempfile.TemporaryDirectory() as tmp:
+        master = pathlib.Path(tmp) / "bigshoulders.ttf"
+        urllib.request.urlretrieve(
+            BIG_SHOULDERS + "BigShouldersDisplay%5Bwght%5D.ttf", master)
+        for weight in BIG_SHOULDERS_WEIGHTS:
+            static = instancer.instantiateVariableFont(
+                TTFont(master), {"wght": weight}, updateFontNames=False)
+            name = f"BigShoulders-{WEIGHT_NAMES[weight]}.ttf"
+            static.save(out / name)
+            print(name)
+    urllib.request.urlretrieve(BIG_SHOULDERS + "OFL.txt",
+                               out / "OFL-BigShoulders.txt")
 
 
 if __name__ == "__main__":

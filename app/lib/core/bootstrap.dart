@@ -163,11 +163,11 @@ class _BootScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final muted = text.bodyLarge!.copyWith(color: PiscatioColors.reedOnDark);
+    final muted = text.bodyLarge!.copyWith(color: PiscatioColors.slateOnDark);
     final failed = error != null;
     final details = failed ? '$error\n\n${_shortStack(stack)}' : null;
     return Scaffold(
-      backgroundColor: PiscatioColors.deepWater,
+      backgroundColor: PiscatioColors.navy,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(PiscatioSizes.gutter),
@@ -198,7 +198,7 @@ class _BootScreen extends StatelessWidget {
                     child: SelectableText(
                       details!,
                       style: text.bodySmall!.copyWith(
-                        color: PiscatioColors.foam,
+                        color: PiscatioColors.offWhite,
                         fontFamily: 'monospace',
                       ),
                     ),
@@ -240,13 +240,13 @@ class _BootScreen extends StatelessWidget {
 void installReadableErrorWidget() {
   if (kDebugMode) return;
   ErrorWidget.builder = (details) => ColoredBox(
-    color: PiscatioColors.deepWater,
+    color: PiscatioColors.navy,
     child: Padding(
       padding: const EdgeInsets.all(12),
       child: Text(
         details.exceptionAsString(),
         textDirection: TextDirection.ltr,
-        style: const TextStyle(color: PiscatioColors.foam, fontSize: 12),
+        style: const TextStyle(color: PiscatioColors.offWhite, fontSize: 12),
       ),
     ),
   );

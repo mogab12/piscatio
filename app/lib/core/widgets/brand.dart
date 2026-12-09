@@ -13,7 +13,7 @@ class FloatMark extends StatelessWidget {
     super.key,
     required this.height,
     this.ink = PiscatioColors.paper,
-    this.top = PiscatioColors.redHead,
+    this.top = PiscatioColors.float,
     this.bottom = PiscatioColors.paper,
     this.line = true,
   });
@@ -319,7 +319,7 @@ class BrandPainter extends CustomPainter {
     required this.layout,
     required this.ink,
     required this.floatBottom,
-    this.top = PiscatioColors.redHead,
+    this.top = PiscatioColors.float,
   });
 
   final BrandLayout layout;

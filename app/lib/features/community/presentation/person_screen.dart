@@ -134,10 +134,9 @@ class _Header extends ConsumerWidget {
               Text(
                 f.number(count.toDouble()),
                 style: const TextStyle(
-                  fontFamily: PiscatioFonts.expanded,
-                  fontStyle: FontStyle.italic,
+                  fontFamily: PiscatioFonts.display,
                   fontWeight: FontWeight.w800,
-                  fontSize: 22,
+                  fontSize: 28,
                 ),
               ),
               Text(
